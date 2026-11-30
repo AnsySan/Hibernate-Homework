@@ -55,7 +55,7 @@ public class UserService {
 
     public List<User> findAll() {
         return transactionManager.execute(() -> sessionFactory.getCurrentSession()
-                .createQuery("select distinct u from User u left join fetch u.accountList order by u.id", User.class)
+                .createQuery("select u from User u left join fetch u.accountList order by u.id", User.class)
                 .getResultList());
     }
 }

@@ -16,7 +16,7 @@ public class User {
     @Column(name = "login", nullable = false, unique = true, length = 100)
     private String login;
 
-    @OneToMany(mappedBy = "user", fetch = FetchType.EAGER)
+    @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
     private List<Account> accountList = new ArrayList<>();
 
     protected User() {
